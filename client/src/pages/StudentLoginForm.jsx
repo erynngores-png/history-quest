@@ -1,13 +1,14 @@
 import { useState } from "react";
+import "./Auth.css";
 
 function StudentLoginForm ({onLogin}) {
     const[username, setUsername] = useState("");
     const[password, setPassword] = useState("");
     
     return (
-        <main>
-            <h1>Student Login</h1>
-                <form onSubmit={async (event) => {
+        <main className="auth-page">
+            <h1 className="auth-title">Student Login</h1>
+                <form classsName="auth-form" onSubmit={async (event) => {
                     event.preventDefault();
                 
                     try {

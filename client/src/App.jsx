@@ -118,7 +118,9 @@ function App() {
       ) : selectedRole === "teacher" && teacherAction === "login" ? (
 
         <TeacherLoginForm
-          onLogin={() => {
+          onLogin={(data) => {
+            console.log(data);
+            setTeacherClassCode(data.teacherClassCode);
             setTeacherLoggedIn(true);
             setTeacherAction("complete");
           }}

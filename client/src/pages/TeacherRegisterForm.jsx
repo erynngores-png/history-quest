@@ -1,13 +1,14 @@
 import { useState } from "react";
+import "./Auth.css";
 
 function TeacherRegisterForm ({ onRegister }) {
     const[email, setEmail] = useState("");
     const[newPassword, setNewPassword] = useState("");
     
     return (
-        <main>
-            <h1>Enter your Email and Create a Password</h1>
-             <form onSubmit={async (event) => {
+        <main className="auth-page">
+            <h1 className="auth-title">Enter your Email and Create a Password</h1>
+             <form className="auth-form" onSubmit={async (event) => {
                 event.preventDefault();
                 const response = await fetch("http://localhost:3000/api/auth/register", {
                     method: "POST",

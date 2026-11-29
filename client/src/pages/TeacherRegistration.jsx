@@ -1,10 +1,14 @@
+import "./Auth.css";
+
 function TeacherRegistration ({onChooseAction, onBack}) {
     return(
-        <main>
-            <h1>Teacher Login</h1>
-            <button onClick={() => onChooseAction("login")}>Login</button>
-            <button onClick={() => onChooseAction("register")}>Create an Account</button>
-            <button onClick={() => onBack("back")}>Back</button>
+        <main className="auth-page">
+            <h1 className="auth-title">Teacher Login</h1>
+            <div className="auth-options">
+                <button onClick={() => onChooseAction("login")}>Login</button>
+                <button onClick={() => onChooseAction("register")}>Create an Account</button>
+                <button onClick={() => onBack("back")}>Back</button>
+            </div>
         </main>
     )
 }

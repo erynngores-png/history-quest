@@ -6,9 +6,12 @@ const router = express.Router();
 
 router.post("/register", async (req, res) => {
     try {
-        const { username, email, password, role, classCode } = req.body;
+        const rawUsername = req.body.username?.trim();
+        const cleanEmail = req.body.email?.trim().toLowerCase();
+        const cleanClassCode = req.body.classCode?.trim().toUpperCase();
+        const { password, role } = req.body;
 
-        if (!password || !role || (role === "student" && !username) || (role === "teacher" && !email)) {
+        if (!password || !role || (role === "student" && !rawUsername) || (role === "teacher" && !email)) {
             return res.status(400).json({
                 message: "Please fill in all required fields."
             });
@@ -30,15 +33,29 @@ router.post("/register", async (req, res) => {
             });
         }
 
-        if (role === "student" && !classCode) {
+        if (role === "student" && !cleanClassCode) {
             return res.status(400).json({
                 message: "Students must enter a class code."
             });
         }
 
+        let teacher = null;
+
+        if (role === "student") {
+            teacher = await User.findOne({
+                teacherClassCode: cleanClassCode,
+                role: "teacher"
+            });
+            if (!teacher) {
+                return res.status(400).json({
+                    message: "Invalid class code."
+                });
+            }
+        }
+
         const existingUser = role === "student" 
-            ? await User.findOne({ username })
-            : await User.findOne({ email });
+            ? await User.findOne({ username: rawUsername })
+            : await User.findOne({ email: cleanEmail });
 
         if (existingUser) {
             return res.status(400).json({
@@ -51,18 +68,20 @@ router.post("/register", async (req, res) => {
             : undefined;
 
         const newUser = new User({
-            username,
-            email,
+            username: role === "student" ? rawUsername : undefined,
+            email: role === "teacher" ? cleanEmail : undefined,
             password,
             role,
             classCode: role === "student" ? classCode: null,
+             teacherId: role === "student" ? teacher._id : null,
             teacherClassCode: role === "teacher" ? teacherClassCode : undefined
         });
 
         await newUser.save();
 
         res.status(201).json({
-            message: "Account created successfully!"
+            message: "Account created successfully!",
+            teacherClassCode: newUser.teacherClassCode
         });
     }
     catch (error) {
@@ -73,11 +92,13 @@ router.post("/register", async (req, res) => {
 
 router.post("/login", async (req, res) => {
     try {
-        const { email, password, username, role } = req.body;
+        const cleanEmail = req.body.email?.trim().toLowerCase();
+        const cleanUsername = req.body.username?.trim();
+        const { password, role } = req.body;
 
         const user = role === "teacher"
-            ? await User.findOne({ email, role: "teacher" })
-            : await User.findOne({ username, role: "student" });
+            ? await User.findOne({ email: cleanEmail, role: "teacher" })
+            : await User.findOne({ username: cleanUsername, role: "student" });
 
         if (!user) {
             return res.status(400).json({
@@ -95,7 +116,8 @@ router.post("/login", async (req, res) => {
 
         res.status(200).json({
             message: "Login successful!",
-            role: user.role
+            role: user.role,
+            teacherClassCode: user.teacherClassCode
         });
     }
     catch (error) {

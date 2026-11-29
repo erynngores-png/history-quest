@@ -1,11 +1,12 @@
 import { useState } from "react";
+import "./Auth.css";
 
 function TeacherLoginForm ({onLogin}) {
     const[email, setEmail] = useState("");
     const[password, setPassword] = useState("");
     
     return (
-        <main>
+        <main className="auth-page">
             <h1>Teacher Login</h1>
             <form onSubmit={async (event) => {
                 event.preventDefault();
@@ -26,7 +27,7 @@ function TeacherLoginForm ({onLogin}) {
                     const data = await response.json();
 
                     if (response.ok) {
-                        onLogin();
+                        onLogin(data);
                     } else {
                         alert(data.message);
                     }
