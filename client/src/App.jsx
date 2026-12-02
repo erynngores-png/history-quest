@@ -13,6 +13,10 @@ import TeacherLoginForm from "./pages/TeacherLoginForm";
 import WorldSelection from "./pages/WorldSelection";
 import CharacterCreator from "./pages/CharacterCreator";
 import TownSquare from "./pages/TownSquare";
+import BorderOutput from "./pages/BorderOutpost";
+import PatienceWrightShop from "./pages/PatienceWrightShop";
+import TheDocks from "./pages/TheDocks";
+import BostonHarbor from "./pages/BostonHarbor";
 import TeacherDashboard from "./pages/TeacherDashboard";
 
 function App() {

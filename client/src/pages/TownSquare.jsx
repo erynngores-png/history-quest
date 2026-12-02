@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import "./TownSquare.css";
+import "./Scenes.css";
 import townBackground from "../assets/colonial-town-square.png";
 import mayorQuincy from "../assets/mayor-quincy.png";
 import CharacterFigure from "../pages/CharacterFigure"; 
@@ -77,7 +77,7 @@ function TownSquare({ character, onBack }) {
     }
 
     return (
-        <section className="town-square-page">
+        <section className="scene-page">
 
             <button
                 type="button"
@@ -87,14 +87,14 @@ function TownSquare({ character, onBack }) {
             </button>
 
             <div
-                className="town-square-scene"
+                className="scene-background"
                 style={{ backgroundImage: `url(${townBackground})` }}
             >
-                <div className="town-square-mayor">
+                <div className="scene-npc">
                     <img src={mayorQuincy} alt="Mayor Quincy" />
                 </div>
 
-                <div className="town-square-dialogue">
+                <div className="scene-dialogue">
                     <div className="dialogue-nameplate">{currentDialogue.speaker}</div>
 
                     <p className="dialogue-text">
@@ -112,14 +112,14 @@ function TownSquare({ character, onBack }) {
                     )}
 
                     {!isTyping && isFinalStep && (
-                        <div className="mayor-quest-clue">
+                        <div className="scene-clue">
                             <strong>📜 New Clue: The King's Announcement</strong>
                             <p>
                                 Find Chief Thayendanegea near the Appalachian Mountains.
                             </p>
 
                             <button
-                                className="mayor-response-button"
+                                className="scene-response-button"
                                 onClick={restartConversation}
                             >
                                 Talk to the mayor again ↻
@@ -133,7 +133,7 @@ function TownSquare({ character, onBack }) {
                         {currentDialogue.choices.map((choice, index) => (
                             <button
                                 key={choice}
-                                className="mayor-response-button"
+                                className="scene-response-button"
                                 onClick={() => handleChoice(index)}
                             >
                                 {choice}
@@ -143,7 +143,7 @@ function TownSquare({ character, onBack }) {
                     </div>
                 )}
 
-                <div className="town-square-player">
+                <div className="scene-player">
                     <CharacterFigure character={character} />
                     {character?.characterName && (
                         <div className="dialogue-nameplate player-nameplate">
