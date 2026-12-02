@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import "./Scenes.css";
 import CharacterFigure from "../pages/CharacterFigure"; 
 import Patience from "../assets/patience-wright.png";
-import PatienceShop from "../assets/patience-wright-shop.png";
+import PatienceShop from "../assets/patience-wright-shop.jpg";
 
 const TYPING_SPEED_MS = 18;
 

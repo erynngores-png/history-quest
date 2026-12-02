@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import "./Scenes.css";
 import CharacterFigure from "./CharacterFigure"; 
 import SamuelAdams from "../assets/samuel-adams.png";
-import DocksBackground from "../assets/docks.png";
+import DocksBackground from "../assets/docks.jpg";
 
 const TYPING_SPEED_MS = 18;
 

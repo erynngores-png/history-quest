@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import "./Scenes.css";
 import CharacterFigure from "../pages/CharacterFigure"; 
 import ChiefT from "../assets/chief-thayendanegea.png";
-import OutpostBackground from "../assets/border-outpost.png";
+import OutpostBackground from "../assets/border-outpost.jpg";
 
 const TYPING_SPEED_MS = 18;
 

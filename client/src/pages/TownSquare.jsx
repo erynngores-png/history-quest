@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "./Scenes.css";
-import townBackground from "../assets/colonial-town-square.png";
+import townBackground from "../assets/colonial-town-square.jpg";
 import mayorQuincy from "../assets/mayor-quincy.png";
 import CharacterFigure from "../pages/CharacterFigure"; 
 
