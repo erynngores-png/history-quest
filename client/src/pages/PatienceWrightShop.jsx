@@ -146,6 +146,13 @@ function PatienceWrightShop({ character, onBack }) {
                             >
                                 Talk to Patience Wright again ↻
                             </button>
+
+                            <button 
+                                className="scene-response-button"
+                                onClick={onContinue}
+                            >
+                                Talk to Samuel Adams
+                            </button>
                         </div>
                     )}
                 </div>

@@ -6,7 +6,7 @@ import CharacterFigure from "../pages/CharacterFigure";
 
 const TYPING_SPEED_MS = 18;
 
-function TownSquare({ character, onBack }) {
+function TownSquare({ character, onBack, onContinue }) {
     const [conversationStep, setConversationStep] = useState(0);
     const [firstChoice, setFirstChoice] = useState(null);
     const [visibleChars, setVisibleChars] = useState(0);
@@ -123,6 +123,13 @@ function TownSquare({ character, onBack }) {
                                 onClick={restartConversation}
                             >
                                 Talk to the mayor again ↻
+                            </button>
+
+                            <button
+                                className="scene-response-button"
+                                onClick={onContinue}
+                            >
+                                Talk to the Chief
                             </button>
                         </div>
                     )}

@@ -6,7 +6,7 @@ import OutpostBackground from "../assets/border-outpost.jpg";
 
 const TYPING_SPEED_MS = 18;
 
-function BorderOutpost({ character, onBack }) {
+function BorderOutpost({ character, onBack, onContinue }) {
     const [conversationStep, setConversationStep] = useState(0);
     const [firstChoice, setFirstChoice] = useState(null);
     const [visibleChars, setVisibleChars] = useState(0);
@@ -136,6 +136,13 @@ function BorderOutpost({ character, onBack }) {
                                 onClick={restartConversation}
                             >
                                 Talk to Chief Thayendanegea again ↻
+                            </button>
+
+                            <button 
+                                className="scene-response-button"
+                                onClick={onContinue}
+                            >
+                                Visit Patience Wright's Shop
                             </button>
                         </div>
                     )}

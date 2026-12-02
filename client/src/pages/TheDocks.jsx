@@ -126,6 +126,13 @@ function TheDocks({ character, onBack }) {
                             >
                                 Talk to Samuel Adams again ↻
                             </button>
+
+                            <button 
+                                className="scene-response-button"
+                                onClick={onContinue}
+                            >
+                                Get on the Ship!
+                            </button>
                         </div>
                     )}
                 </div>

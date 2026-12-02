@@ -13,7 +13,7 @@ import TeacherLoginForm from "./pages/TeacherLoginForm";
 import WorldSelection from "./pages/WorldSelection";
 import CharacterCreator from "./pages/CharacterCreator";
 import TownSquare from "./pages/TownSquare";
-import BorderOutput from "./pages/BorderOutpost";
+import BorderOutpost from "./pages/BorderOutpost";
 import PatienceWrightShop from "./pages/PatienceWrightShop";
 import TheDocks from "./pages/TheDocks";
 import BostonHarbor from "./pages/BostonHarbor";
@@ -172,8 +172,56 @@ function App() {
             character={character}
             onBack={() => {
               setGameScreen("world");
+            }}
+            onContinue={() => {
+              setGameScreen("border");
             }} 
             />
+
+        ) : gameScreen === "border" ? (
+
+          <BorderOutpost 
+            character={character}
+            onBack={() => {
+              setGameScreen("town");
+            }}
+            onContinue={() => {
+              setGameScreen("shop");
+            }}
+          />
+
+        ) : gameScreen === "shop" ? (
+
+          <PatienceWrightShop
+            character={character}
+            onBack={() => {
+              setGameScreen("border");
+            }}
+            onContinue={() => {
+              setGameScreen("docks");
+            }}
+          />
+
+        ) : gameScreen === "docks" ? (
+
+          <TheDocks 
+            character={character}
+            onBack={() => {
+              setGameScreen("shop");
+            }}
+            onContinue={() => {
+              setGameScreen("harbor");
+            }}
+          />
+
+        ) : gameScreen === "harbor" ? (
+
+          <BostonHarbor 
+            character={character}
+            onBack={() => {
+              setGameScreen("docks");
+            }}
+          />
 
         ) : null
 
