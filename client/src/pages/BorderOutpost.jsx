@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import "./Scenes.css";
 import CharacterFigure from "../pages/CharacterFigure"; 
-import ChiefT from "./assets/chief-thayendanegea.png";
-import OutpostBackground from "./assets/border-outpost.png";
+import ChiefT from "../assets/chief-thayendanegea.png";
+import OutpostBackground from "../assets/border-outpost.png";
 
 const TYPING_SPEED_MS = 18;
 
@@ -104,7 +104,7 @@ function BorderOutpost({ character, onBack }) {
                 style={{ backgroundImage: `url(${OutpostBackground})` }}
             >
                 <div className="scene-npc">
-                    <img src={CheifT} alt="Chief Thayendanegea" />
+                    <img src={ChiefT} alt="Chief Thayendanegea" />
                 </div>
 
                 <div className="scene-dialogue">
