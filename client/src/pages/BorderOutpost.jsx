@@ -73,11 +73,9 @@ function BorderOutpost({ character, onBack, onContinue }) {
     }
 
     function handleChoice(index) {
-        if (conversationStep === 0) {
-            setFirstChoice(index);
-        }
+        setFirstChoice(index);
 
-        if (conversationStep < 2) {
+        if (conversationStep < 3) {
             setConversationStep(conversationStep + 1);
             setVisibleChars(0);
         }

@@ -6,7 +6,7 @@ import DocksBackground from "../assets/docks.jpg";
 
 const TYPING_SPEED_MS = 18;
 
-function TheDocks({ character, onBack }) {
+function TheDocks({ character, onBack, onContinue }) {
     const [conversationStep, setConversationStep] = useState(0);
     const [firstChoice, setFirstChoice] = useState(null);
     const [visibleChars, setVisibleChars] = useState(0);
@@ -62,9 +62,7 @@ function TheDocks({ character, onBack }) {
     }
 
     function handleChoice(index) {
-        if (conversationStep === 0) {
-            setFirstChoice(index);
-        }
+        setFirstChoice(index);
 
         if (conversationStep < 2) {
             setConversationStep(conversationStep + 1);

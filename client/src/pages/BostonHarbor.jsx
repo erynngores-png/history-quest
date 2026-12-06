@@ -1,5 +1,174 @@
-function BostonHarbor () {
-    
+import { useState } from "react";
+import "./BostonHarbor.css";
+import "../assets/boston-harbor-ship.jpg";
+
+function BostonHarbor ({ character }) {
+    const [selectedBox, setSelectedBox] = useState(null);
+    const [score, setScore] = useState(0);
+    const [answeredBoxes, setAnsweredBoxes] = useState([]);
+    const [boxResults, setBoxResults] = useState();
+    const [feedback, setFeedback] = useState();
+
+    const teaBoxes = [
+        {id: 1, 
+            question: "Why was Great Britian in debt after the French and Indian War?", 
+            answers: [
+                "A. They spent a lot of money fighting the war.",
+                "B. They bought land from the colonists.",
+                "C. They built new schools in the colonies."
+            ],
+            correctAnswer: "A. They spent a lot of money fighting the war."
+        },
+        {id: 2, 
+            question: "How did Parliament try to pay Britain's debt?", 
+            answers: [
+                "A. By asking France for money.",
+                "B. By passing new taxes on the colonists.",
+                "C. By closing the ports."
+            ],
+            correctAnswer: "B. By passing new taxes on the colonists."
+        },
+        {id: 3, 
+            question: "What did the Proclamation of 1763 restrict colonists from doing?", 
+            answers: [
+                "A. Moving west of the Appalachian Mountains.",
+                "B. Traveling to Boston.",
+                "C. Buying paper products."
+            ],
+            correctAnswer: "A. Moving west of the Appalachian Mountains."
+        },
+        {id: 4, 
+            question: "What did the Quartering Act require colonists to provide British soldiers?", 
+            answers: [
+                "A. Weapons and uniforms",
+                "B. Money for their families",
+                "C. Food, rides, and a place to sleep"
+            ],
+            correctAnswer: "C. Food, rides, and a place to sleep"
+        },
+        {id: 5, 
+            question: "What did the Stamp Act tax?",
+            answers: [
+                "A. Stamps",
+                "B. Paper products like newspapers and legal documents",
+                "C. Food and clothing"
+            ],
+            correctAnswer: "B. Paper products like newspapers and legal documents"
+        },
+        {id: 6, 
+            question: "Which item did the Townshend Acts tax?",
+            answers: [
+                "A. Bread",
+                "B. Tea",
+                "C. Paper"
+            ],
+            correctAnswer: "B. Tea"
+        },
+        {id: 7, 
+            question: "What does taxation without representation mean?", 
+            answers: [
+                "A. Paying taxes without having elected representatives to vote on the laws",
+                "B. Refusing to pay for anything",
+                "C. Paying taxes only when you vote"
+            ],
+            correctAnswer: "A. Paying taxes without having elected representatives to vote on the laws"
+        },
+        {id: 8, 
+            question: "What is a boycott?", 
+            answers: [
+                "A. Refusing to buy or do something to protest for change",
+                "B. Asking government officials for permission to do something",
+                "C. Moving to another country"
+            ],
+            correctAnswer: "A. Refusing to buy or do something to protest for change"
+        },
+        {id: 9, 
+            question: "What did the colonial delegates ask Parliament to do?", 
+            answers: [
+                "A. Raise taxes",
+                "B. Send more soldiers",
+                "C. Repeal, or undo, the laws"
+            ],
+            correctAnswer: "C. Repeal, or undo, the laws"
+        },
+        {id: 10, 
+            question: "Why might some Native Americans have agreed with the British instead of with the colonists?", 
+            answers: [
+                "A. Because they were making money from the taxes.",
+                "B. Because they believed that the British would protect their land.",
+                "C. Because they wanted the colonists to move further west."
+            ],
+            correctAnswer: "B. Because they believed that the British would protect their land."
+        }
+    ];
+
+function handleAnswer(boxId, answer) {
+    if (answeredBoxes.includes(boxId)) {
+        return;
+    }
+
+    const box = teaBoxes.find((box) => box.id === boxId);
+    const isCorrect = answer === box.correctAnswer;
+
+    if (isCorrect) {
+        setScore((currentScore) => currentScore + 1);
+        setFeedback("Correct! The tea has been thrown overboard!");
+        setBoxResults((previous) => ({
+            ...previous,
+            [boxId]: "correct"
+        }));
+    } else {
+        setFeedback("Not quite! The tea box fell back onto the deck.");
+        setBoxResults((previous) => ({
+            ...previous,
+            [boxId]: "incorrect"
+        }));
+    }
+
+    setAnsweredBoxes((previous) => [...previous, boxId]);
+}
+
+    return (
+        <section
+            className="boston-harbor-scene"
+            style={{ backgroundImage: `url(${shipBackground})`}}
+        >
+            <h1>Boston Harbor</h1>
+            <p>Click each box to answer a history question. Get at least 7 correct to help the colonists!</p>
+
+            <div className="tea-box-container">
+                {teaBoxes.map((box) => (
+                    <button
+                        key={box.id}
+                        className={`tea-box ${boxResults[box.id] || ""}`}
+                        onClick={() => {
+                            if (!answeredBoxes.includes(box.id)) {
+                            setSelectedBox(box.id);
+                            }
+                        }}
+                    >
+                        {answeredBoxes.includes(box.id) ? "Completed" : `Tea Box ${box.id}`}
+                    </button>
+                ))}
+            </div>
+
+            {selectedBox !== null && (
+                <div className="question-container">
+                    <h2>
+                        {teaBoxes.find((box) => box.id === selectedBox).question}
+                    </h2>
+
+                    {teaBoxes.find((box) => box.id === selectedBox).answers.map((answer) => (
+                        <button key={answer}
+                            onClick={() => handleAnswer(selectedBox, answer)}
+                        >
+                            {answer}
+                        </button>
+                    ))}
+                </div>
+            )}
+        </section>
+    )
 }
 
 export default BostonHarbor; 

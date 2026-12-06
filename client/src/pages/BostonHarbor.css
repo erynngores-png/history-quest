@@ -1,0 +1,34 @@
+.tea-box-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+.tea-box {
+    background-color: #a66a35;
+    color: white;
+    border: 3px solid #70421f;
+    border-radius: 8px;
+    padding: 25px 15px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.tea-box:hover {
+    transform: scale(1.05);
+}
+
+.boston-harbor-scene {
+    min-height: 100vh;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+}

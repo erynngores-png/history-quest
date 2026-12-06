@@ -6,7 +6,7 @@ import PatienceShop from "../assets/patience-wright-shop.jpg";
 
 const TYPING_SPEED_MS = 18;
 
-function PatienceWrightShop({ character, onBack }) {
+function PatienceWrightShop({ character, onBack, onContinue }) {
     const [conversationStep, setConversationStep] = useState(0);
     const [firstChoice, setFirstChoice] = useState(null);
     const [visibleChars, setVisibleChars] = useState(0);
@@ -36,29 +36,21 @@ function PatienceWrightShop({ character, onBack }) {
             speaker: "Patience Wright",
             message:
                 firstChoice === 0
-                ? "He also passed the Stamp Act which makes us have to pay taxes to the British government for any paper goods like magazines and newspapers. And then there's the Townsend Act, which forces us to pay taxes on tea!"
-                : "The Stamp Act is another one that many of the colonists don't think is fair. It makes us have to pay taxes to the British government when we buy paper products like magazines or newspapers. He also passed the Townsend Act, which forces us to pay taxes on tea.",
+                ? "He also passed the Stamp Act which makes us have to pay taxes to the British government for any paper goods like newspapers, legal documents, and playing cards. And then there's the Townsend Act, which forces us to pay taxes on tea!"
+                : "The Stamp Act is another one that many of the colonists don't think is fair. It makes us have to pay taxes to the British government when we buy paper products like newspapers, legal documents, and playing cards. He also passed the Townsend Act, which forces us to pay taxes on tea.",
             choices: [
-                "Why does that make people mad?",
-                "I don't understand- what's the big deal with paying taxes?",
+                "Are the colonists doing anything to stop these taxes?",
+                "Why don't you just vote against those laws?",
             ],
         },
         {
             speaker: "Patience Wright",
             message: 
                 firstChoice === 0
-                ? "It makes people mad because "
-                : "",
+                ? "We chose to protest! Imagine if your teacher made a rule that you had to pay $1 every time you used a pencil, without ever asking you how you felt about that or letting your class vote. Colonists call that taxation without representation- paying taxes when nobody from our colonies gets to vote about the laws! Because of that, many people decided to boycott, or refuse to buy British tea and goods. We even sent delegates—people chosen to speak for us—to New York to ask Parliament to repeal, or undo, the laws. But they said no! Go down to the docks—Samuel Adams is organizing people right now."
+                : "We don't get a say in the rules! Imagine if your teacher made a rule that you had to pay $1 every time you used a pencil, without ever asking you how you felt about that or letting your class vote. Colonists call that taxation without representation- paying taxes when nobody from our colonies gets to vote about the laws! Because of that, many people decided to boycott, or refuse to buy British tea and goods. We even sent delegates—people chosen to speak for us—to New York to ask Parliament to repeal, or undo, the laws. But they said no! Go down to the docks—Samuel Adams is organizing people right now.",
             choices: [
-                "",
-                "",
             ]
-        },
-        {
-            speaker: "Patience Wright",
-            message: 
-                "",
-            choices: [],
         },
     ];
 
@@ -82,11 +74,9 @@ function PatienceWrightShop({ character, onBack }) {
     }
 
     function handleChoice(index) {
-        if (conversationStep === 0) {
-            setFirstChoice(index);
-        }
+        setFirstChoice(index);
 
-        if (conversationStep < 2) {
+        if (conversationStep < 4) {
             setConversationStep(conversationStep + 1);
             setVisibleChars(0);
         }
