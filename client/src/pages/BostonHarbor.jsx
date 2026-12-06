@@ -1,17 +1,19 @@
 import { useState } from "react";
 import "./BostonHarbor.css";
-import "../assets/boston-harbor-ship.jpg";
+import shipBackground from "../assets/boston-harbor-ship.jpg";
 
-function BostonHarbor ({ character }) {
+function BostonHarbor ({ onBack }) {
     const [selectedBox, setSelectedBox] = useState(null);
     const [score, setScore] = useState(0);
     const [answeredBoxes, setAnsweredBoxes] = useState([]);
-    const [boxResults, setBoxResults] = useState();
-    const [feedback, setFeedback] = useState();
+    const [boxResults, setBoxResults] = useState({});
+    const [feedback, setFeedback] = useState("");
+    const gameFinished = answeredBoxes.length === 10;
+    const gameWon = gameFinished && score === 10;
 
     const teaBoxes = [
         {id: 1, 
-            question: "Why was Great Britian in debt after the French and Indian War?", 
+            question: "Why was Great Britain in debt after the French and Indian War?", 
             answers: [
                 "A. They spent a lot of money fighting the war.",
                 "B. They bought land from the colonists.",
@@ -102,6 +104,14 @@ function BostonHarbor ({ character }) {
         }
     ];
 
+function handleRestart() {
+    setSelectedBox(null);
+    setScore(0);
+    setAnsweredBoxes([]);
+    setBoxResults({});
+    setFeedback("");
+}
+
 function handleAnswer(boxId, answer) {
     if (answeredBoxes.includes(boxId)) {
         return;
@@ -126,6 +136,7 @@ function handleAnswer(boxId, answer) {
     }
 
     setAnsweredBoxes((previous) => [...previous, boxId]);
+    setSelectedBox(null);
 }
 
     return (
@@ -134,7 +145,10 @@ function handleAnswer(boxId, answer) {
             style={{ backgroundImage: `url(${shipBackground})`}}
         >
             <h1>Boston Harbor</h1>
-            <p>Click each box to answer a history question. Get at least 7 correct to help the colonists!</p>
+            <p>Click each box to answer a history question. Get all of the questions correct to help the colonists!</p>
+            <p className="game-score">Current score: {score}/10</p>
+            {feedback && <p className="game-feedback">{feedback}</p>}
+            <p className="game-progress">Questions completed: {answeredBoxes.length}/10</p>
 
             <div className="tea-box-container">
                 {teaBoxes.map((box) => (
@@ -143,7 +157,8 @@ function handleAnswer(boxId, answer) {
                         className={`tea-box ${boxResults[box.id] || ""}`}
                         onClick={() => {
                             if (!answeredBoxes.includes(box.id)) {
-                            setSelectedBox(box.id);
+                                setFeedback("");
+                                setSelectedBox(box.id);
                             }
                         }}
                     >
@@ -165,6 +180,37 @@ function handleAnswer(boxId, answer) {
                             {answer}
                         </button>
                     ))}
+                </div>
+            )}
+
+            {gameFinished && (
+                <div className="ending-overlay">
+                    <div className="ending-popup">
+                        {gameWon ? (
+                            <>
+                                <h2>Victory!</h2>
+                                <p>You did it! You helped the colonists throw the tea into the Boston Harbor before the British officers could stop you!</p>
+                                <p>Your score: {score}/10</p>
+                                <button disabled>
+                                    Continue to the Next Act (Coming Soon)
+                                </button>
+                            </>
+                        ) : (
+                            <>
+                                <h2>Oh no!</h2>
+                                <p>The British Officers caught you! You didn't throw enough tea overboard.</p>
+                                <p>Your score: {score}/10</p>
+                                <p>Review the history scenes and try again!</p>
+                                <button onClick={onBack}>
+                                    Return to Town Square
+                                </button>
+                                <button onClick={handleRestart}>
+                                    Try Again
+                                </button>
+                            </>
+                        )}
+
+                    </div>
                 </div>
             )}
         </section>

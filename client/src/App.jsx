@@ -219,7 +219,7 @@ function App() {
           <BostonHarbor 
             character={character}
             onBack={() => {
-              setGameScreen("docks");
+              setGameScreen("town");
             }}
           />
 
