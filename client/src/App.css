@@ -47,3 +47,26 @@ body {
   border-radius: 5px;
   color: black;
 }
+
+.back-button {
+  background-color: #1E352B;
+  color: white;
+  border: 2px solid #1E352B;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-family: inherit; 
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.back-button:hover {
+  background-color: #C5A15A;
+  color: #1E325B;
+  border-color: #1E352B;
+}
+
+.back-button:active {
+  transform: scale(0.97);
+}

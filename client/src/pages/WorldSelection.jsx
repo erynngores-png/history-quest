@@ -101,6 +101,7 @@ function WorldSelection({ onSelectWorld, onBack }) {
 
             <button 
                 type="button"
+                className="back-button"
                 onClick={() => {
                     console.log("Back button clicked");
                     onBack();

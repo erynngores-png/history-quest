@@ -38,10 +38,6 @@ body {
     align-items: flex-start;
 }
 
-.character-selection-grid {
-
-}
-
 .character-card:hover  {
     transform: scale(1.03);
     cursor: pointer;
@@ -64,14 +60,25 @@ body {
 
 .character-customization {
     background-color: white;
-    padding: 20px;
+    padding: 15px;
+    min-height: 0;
+    height: auto;
     border-radius: 8px;
     border: solid black 5px;
-    flex: 1;
+    flex: 0 0 auto;
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
 }
 
 .customization-option {
-    margin-bottom: 20px;
+    margin-bottom: 0;
+}
+
+.character-customization h2 {
+    margin-top: 0;
+    margin-bottom: 10;
 }
 
 .customization-option label {
@@ -82,6 +89,7 @@ body {
 
 .customization-option input {
     width: 100%;
+    box-sizing: border-box; 
     padding: 10px;
     border: solid black 3px;
     border-radius: 6px;
@@ -93,26 +101,36 @@ body {
     box-shadow: 0 0 12px gold;
 }
 
-.begin-adventure-button {
-    width: 100%;
-    padding: 16px;
-    font-size: 20px;
-    font-weight: bold;
-    color: white;
-    background-color: black;
-    border-radius: 8px;
-    margin-top: 10px;
-    border: none;
-    cursor: pointer;
-}
-
-begin-adventure-button:disabled {
-    background-color: gray;
-    cursor: not-allowed;
-    opacity: 0.6;
-}
-
 .begin-adventure-button:hover {
     background-color: white;
 }
 
+.customization-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.customization-buttons button {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.begin-adventure-button {
+    font-weight: bold;
+    color: white;
+    background-color: black;
+    border-radius: 8px;
+    border: none;
+}
+
+.begin-adventure-button:disabled {
+    background-color: gray;
+    cursor: not-allowed;
+    opacity: 0.6;
+}

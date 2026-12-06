@@ -81,6 +81,7 @@ function TownSquare({ character, onBack, onContinue }) {
 
             <button
                 type="button"
+                className="back-button"
                 onClick={onBack}
             >
                 Back to World Selection

@@ -72,31 +72,33 @@ function CharacterCreator({ onComplete, onBack }) {
                             value={characterName}
                             onChange={(event) => setCharacterName(event.target.value)}
                         />
+                    <div className="customization-buttons">
+                        <button 
+                            type="button"
+                            className="back-button"
+                            onClick={() => {
+                                onBack()
+                            }}>
+                        Back
+                        </button>
+
+                        <button
+                            type="button"
+                            className="begin-adventure-button"
+                            onClick={() => {
+
+                                onComplete({
+                                    characterName: characterName, 
+                                    selectedCharacter,
+                                    image: characters.find((character) => character.id === selectedCharacter).img
+                                });
+                                }}
+                                disabled={!selectedCharacter || !characterName.trim()}
+                        >
+                            Begin Adventure
+                        </button>
                     </div>
-
-                    <button 
-                        type="button"
-                        onClick={() => {
-                            onBack()
-                        }}>
-                    Back
-                    </button>
-
-                    <button
-                        type="button"
-                        className="begin-adventure-button"
-                        onClick={() => {
-
-                            onComplete({
-                                characterName: characterName, 
-                                selectedCharacter,
-                                image: characters.find((character) => character.id === selectedCharacter).img
-                        });
-                        }}
-                        disabled={!selectedCharacter || !characterName.trim()}
-                    >
-                        Begin Adventure
-                    </button>
+                    </div>
                 </div>
             </section>
         </main>
