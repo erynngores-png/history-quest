@@ -9,7 +9,7 @@ router.post("/register", async (req, res) => {
         const rawUsername = req.body.username?.trim();
         const cleanEmail = req.body.email?.trim().toLowerCase();
         const cleanClassCode = req.body.classCode?.trim().toUpperCase();
-        const { password, role } = req.body;
+        const { username, email, password, role, classCode } = req.body;
 
         if (!password || !role || (role === "student" && !rawUsername) || (role === "teacher" && !email)) {
             return res.status(400).json({
@@ -73,7 +73,7 @@ router.post("/register", async (req, res) => {
             password,
             role,
             classCode: role === "student" ? classCode: null,
-             teacherId: role === "student" ? teacher._id : null,
+            teacherId: role === "student" ? teacher._id : null,
             teacherClassCode: role === "teacher" ? teacherClassCode : undefined
         });
 
@@ -81,6 +81,8 @@ router.post("/register", async (req, res) => {
 
         res.status(201).json({
             message: "Account created successfully!",
+            id: newUser._id,
+            role: newUser.role,
             teacherClassCode: newUser.teacherClassCode
         });
     }
@@ -117,6 +119,7 @@ router.post("/login", async (req, res) => {
         res.status(200).json({
             message: "Login successful!",
             role: user.role,
+            id: user._id,
             teacherClassCode: user.teacherClassCode
         });
     }

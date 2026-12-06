@@ -1,15 +1,23 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import "./BostonHarbor.css";
 import shipBackground from "../assets/boston-harbor-ship.jpg";
 
-function BostonHarbor ({ onBack }) {
+function BostonHarbor ({ onBack, studentId }) {
     const [selectedBox, setSelectedBox] = useState(null);
     const [score, setScore] = useState(0);
     const [answeredBoxes, setAnsweredBoxes] = useState([]);
     const [boxResults, setBoxResults] = useState({});
     const [feedback, setFeedback] = useState("");
+    const progressSaved = useRef(false);
     const gameFinished = answeredBoxes.length === 10;
     const gameWon = gameFinished && score === 10;
+
+    useEffect(() => {
+        if (gameFinished && !progressSaved.current) {
+            progressSaved.current = true;
+            saveProgress(score);
+        }
+    }, [gameFinished, score]);
 
     const teaBoxes = [
         {id: 1, 
@@ -104,12 +112,41 @@ function BostonHarbor ({ onBack }) {
         }
     ];
 
+async function saveProgress(finalScore) {
+    try {
+        
+        console.log("FINAL SCORE BEING SAVED:", finalScore)
+        console.log("Student ID being sent:", studentId);
+        const response = await fetch("http://localhost:3000/api/progress/save", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                studentId: sessionStorage.getItem("studentId"),
+                score: finalScore
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            console.error("Progress save failed:", data.message);
+        } else {
+            console.log("Progress saved:", data);
+        }
+    } catch (error) {
+        console.error("Unable to save progress:", error);
+    } 
+}
+
 function handleRestart() {
     setSelectedBox(null);
     setScore(0);
     setAnsweredBoxes([]);
     setBoxResults({});
     setFeedback("");
+    progressSaved.current = false;
 }
 
 function handleAnswer(boxId, answer) {
@@ -144,6 +181,9 @@ function handleAnswer(boxId, answer) {
             className="boston-harbor-scene"
             style={{ backgroundImage: `url(${shipBackground})`}}
         >
+            <button className="return-home-button" onClick={onBack}>
+                Return to Town Square
+            </button>
             <h1>Boston Harbor</h1>
             <p>Click each box to answer a history question. Get all of the questions correct to help the colonists!</p>
             <p className="game-score">Current score: {score}/10</p>

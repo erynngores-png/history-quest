@@ -1,6 +1,35 @@
+import { useEffect, useState } from "react";
 import "./TeacherDashboard.css";
 
-function TeacherDashboard ({ classCode, onLogout }) {
+function TeacherDashboard ({ classCode, teacherId, onLogout }) {
+
+    const [studentProgress, setStudentProgress] = useState([]);
+
+    useEffect(() => {
+        async function fetchProgress() {
+            try {
+                const response = await fetch(
+                    `http://localhost:3000/api/progress/teacher/${teacherId}`
+                );
+                
+                const data = await response.json();
+
+                if (response.ok) {
+                    console.log("PROGRESS RECIEVED BY DASHBOARD:", data);
+                    setStudentProgress(data);
+                } else {
+                    console.error("Unable to load progress:", data.message);
+                }
+            } catch (error) {
+                console.error("Error fetching progress:", error);
+            }
+        }
+
+        if (teacherId) {
+            fetchProgress();
+        }
+    }, [teacherId]);
+
     return (
         <div className="teacher-dashboard">
           <aside className="teacher-sidebar">
@@ -14,10 +43,6 @@ function TeacherDashboard ({ classCode, onLogout }) {
 
                 <button className="sidebar-button">
                     My Students
-                </button>
-
-                <button className="sidebar-button">
-                    History Quests
                 </button>
 
                 <button className="sidebar-button">
@@ -44,28 +69,27 @@ function TeacherDashboard ({ classCode, onLogout }) {
                 <p>Share this code with your students so they can join your class.</p>
             </section>
 
-            <section className="teacher-stats">
-                <div className="teacher-stat-card">
-                    <h3>Total Students</h3>
-                    <p>0</p>
-                </div>
-
-                <div className="teacher-stat-card">
-                    <h3>Quests Completed</h3>
-                    <p>0</p>
-                </div>
-            </section>
-
             <section className="students-section">
                 <div>
                     <h3>My Students</h3>
-                    <p>Your students will appear here once they join your class.</p>
-                </div>
-            </section>
+                    {studentProgress.length === 0 ? (
+                        <p>No mini-game attempts yet.</p>
+                    ) : (
+                        <p>{studentProgress.length} mini-game attempts recorded.</p>
+                    )}
 
-            <section className="quests-section">
-                <h2>History Quests</h2>
-                <p>Your classroom quests will appear here.</p>
+                    {studentProgress.map((attempt) => (
+                        <div key={attempt._id} className="student-progress-row">
+                            <p>Student: {attempt.studentId?.username || "Unknown"}</p>
+                            <p>Game: {attempt.game}</p>
+                            <p>Score: {attempt.score}/10</p>
+                            <p>Result: {attempt.passed ? "Passed" : "Failed"}</p>
+                            <p>
+                                Date: {new Date(attempt.attemptedAt).toLocaleString()}
+                            </p>
+                        </div>
+                    ))}
+                </div>
             </section>
           </main>
         </div>

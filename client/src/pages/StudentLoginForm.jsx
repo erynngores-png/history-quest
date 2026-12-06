@@ -8,7 +8,7 @@ function StudentLoginForm ({onLogin}) {
     return (
         <main className="auth-page">
             <h1 className="auth-title">Student Login</h1>
-                <form classsName="auth-form" onSubmit={async (event) => {
+                <form className="auth-form" onSubmit={async (event) => {
                     event.preventDefault();
                 
                     try {
@@ -27,7 +27,8 @@ function StudentLoginForm ({onLogin}) {
                         const data = await response.json();
 
                         if (response.ok) {
-                            onLogin();
+                            console.log("LOGIN RESPONSE:", data);
+                            onLogin(data);
                         } else {
                             alert(data.message);
                         }

@@ -72,21 +72,3 @@ body {
     margin-top: 40px;
     background-color: #EDE6D5;
 }
-
-.quests-section {
-    width: 100%;
-    max-width: 1000px;
-    color: #1E352B;
-    box-sizing: border-box;
-    margin-top: 40px;
-    background-color: #EDE6D5;
-}
-
-.teacher-stats {
-    width: 100%;
-    max-width: 1000px;
-    color: #1E352B;
-    box-sizing: border-box;
-    margin-top: 40px;
-    background-color: #EDE6D5;
-}

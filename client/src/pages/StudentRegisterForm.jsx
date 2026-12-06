@@ -27,8 +27,9 @@ function StudentRegisterForm ( {onRegister} ) {
                     });
 
                     const data = await response.json();
+                    console.log("REGISTRATION RESPONSE:", data)
                     if (response.ok) {
-                        onRegister();
+                        onRegister(data);
                     } else {
                         alert(data.message);
                     }
@@ -41,7 +42,7 @@ function StudentRegisterForm ( {onRegister} ) {
                     <input 
                         type="text"
                         required
-                        minLength-={3}
+                        minLength={3}
                         maxLength={20}
 
                         value={newUsername}

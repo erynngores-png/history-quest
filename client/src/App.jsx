@@ -37,6 +37,14 @@ function App() {
   const [gameScreen, setGameScreen] = useState(() =>
     sessionStorage.getItem("gameScreen") || "character");
 
+  const [studentId, setStudentId] = useState(() => 
+    sessionStorage.getItem("studentId") || null
+  );
+
+  const [teacherId, setTeacherId] = useState(() => 
+    sessionStorage.getItem("teacherId") || null
+  );
+
   useEffect(() => {
     sessionStorage.setItem("gameScreen", gameScreen);
   }, [gameScreen]);
@@ -139,6 +147,8 @@ function App() {
         <StudentLoginForm
           onLogin={(loginInfo) => {
             console.log(loginInfo);
+            sessionStorage.setItem("studentId", loginInfo.id);
+            setStudentId(loginInfo.id);
             setStudentLoggedIn(true);
             setStudentAction("complete");
           }}
@@ -147,7 +157,9 @@ function App() {
       ) : selectedRole === "student" && studentAction === "register" ? (
 
         <StudentRegisterForm
-          onRegister={() => {
+          onRegister={(loginInfo) => {
+            sessionStorage.setItem("studentId", loginInfo.id);
+            setStudentId(loginInfo.id);
             setStudentLoggedIn(true);
             setStudentAction("complete");
           }} 
@@ -170,6 +182,8 @@ function App() {
         <TeacherLoginForm
           onLogin={(data) => {
             console.log(data);
+            sessionStorage.setItem("teacherId", data.id);
+            setTeacherId(data.id);
             setTeacherClassCode(data.teacherClassCode);
             setTeacherLoggedIn(true);
             setTeacherAction("complete");
@@ -264,6 +278,7 @@ function App() {
 
           <BostonHarbor 
             character={character}
+            studentId={studentId}
             onBack={() => {
               setGameScreen("town");
             }}
@@ -275,6 +290,7 @@ function App() {
 
         <TeacherDashboard
           classCode={teacherClassCode}
+          teacherId={teacherId}
           onLogout={resetGame}
         />
       
