@@ -25,7 +25,7 @@ function TheDocks({ character, onBack, onContinue }) {
             speaker: "Samuel Adams",
             message:
                 firstChoice === 0
-                    ? "Yes- since they won't undo the laws, we are taking a stand tonight! We just have to wait for the right time to act. Tonight, we are boading those ships and dumping all the tea into the harbor so nobody has to pay that unfair tax!"
+                    ? "Yes- since they won't undo the laws, we are taking a stand tonight! We just have to wait for the right time to act. Tonight, we are boarding those ships and dumping all the tea into the harbor so nobody has to pay that unfair tax!"
                     : "We boycotted the tea and refused to buy it, but the King's governor won't let the ships leave until the tax is paid! So tonight, we have a plan to stop this madness! We are going to dump all of the tea into the harbor to show them that we will not be paying this unfair tax!",
             choices: [
                 "That sounds like fun- can I help?",
@@ -36,7 +36,7 @@ function TheDocks({ character, onBack, onContinue }) {
             speaker: "Samuel Adams",
             message:
                 firstChoice === 0
-                ? "We can always use another set fo hands! Let's go!"
+                ? "We can always use another set of hands! Let's go!"
                 : "He might try to pass some more harsh laws to punish us, but we have to stand up for what's right! Help us throw the tea overboard!",
             choices: [],
         },

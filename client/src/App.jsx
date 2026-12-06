@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from "react";
 import "./App.css";
-import welcomeImage from "./assets/history-quest-welcome.png";
+import welcomeImage from "./assets/history-quest-welcome.jpg";
 
 import AccountChoice from "./pages/AccountChoice";
 import StudentRegistration from "./pages/StudentRegistration";
@@ -110,7 +110,6 @@ function App() {
           >
             <div className="intro-card">
               <h1>History Quest</h1>
-              <h2>Explore the American Revolution</h2>
 
               <button
                 className="begin-button"
@@ -128,6 +127,7 @@ function App() {
           onSelectedRole={(roleId) => {
             setSelectedRole(roleId);
           }}
+          onBack={resetGame}
         />
 
       ) : selectedRole === "student" && studentAction === null ? (

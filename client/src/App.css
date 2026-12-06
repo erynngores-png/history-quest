@@ -40,12 +40,23 @@ body {
 }
 
 .intro-card {
-  max-width: 400px;
+  max-width: 300px;
   width: 100%;
-  background: rgb(209, 161, 99);
+  background: #EDE6D5;
   padding: 25px;
   border-radius: 5px;
   color: black;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.begin-button {
+  background: #1E352B;
+  color: white;
+  font-weight: bold;
 }
 
 .back-button {
