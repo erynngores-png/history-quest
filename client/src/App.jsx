@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import welcomeImage from "./assets/history-quest-welcome.png";
 
@@ -20,20 +20,66 @@ import BostonHarbor from "./pages/BostonHarbor";
 import TeacherDashboard from "./pages/TeacherDashboard";
 
 function App() {
-  const [started, setStarted] = useState(false);
-  const [selectedWorld, setSelectedWorld] = useState(null);
-  const [character, setCharacter] = useState(null);
-  const [selectedRole, setSelectedRole] = useState(null);
-  const [gameScreen, setGameScreen] = useState("character");
+  const [started, setStarted] = useState(() =>
+    sessionStorage.getItem("started") === "true"
+  );
+  const [selectedWorld, setSelectedWorld] = useState(() => {
+    const savedWorld = sessionStorage.getItem("selectedWorld");
+    return savedWorld ? JSON.parse(savedWorld) : null;
+  });
+  const [character, setCharacter] = useState(() => {
+    const savedCharacter = sessionStorage.getItem("character");
+    return savedCharacter ? JSON.parse(savedCharacter) : null;
+  });
+  const [selectedRole, setSelectedRole] = useState(() =>
+    sessionStorage.getItem("selectedRole") || null
+  );
+  const [gameScreen, setGameScreen] = useState(() =>
+    sessionStorage.getItem("gameScreen") || "character");
+
+  useEffect(() => {
+    sessionStorage.setItem("gameScreen", gameScreen);
+  }, [gameScreen]);
+
+  useEffect(() => {
+    sessionStorage.setItem("started", started);
+  }, [started]);
+
+  useEffect(() => {
+    sessionStorage.setItem("character", JSON.stringify(character));
+  }, [character]);
+
+  useEffect(() => {
+    sessionStorage.setItem("selectedRole", selectedRole || "");
+  }, [selectedRole]);
+
+  useEffect(() => {
+    sessionStorage.setItem("selectedWorld", JSON.stringify(selectedWorld));
+  }, [selectedWorld]);
+
   const [teacherClassCode, setTeacherClassCode] = useState("");
 
-  const [studentAction, setStudentAction] = useState(null);
+  const [studentAction, setStudentAction] = useState(() => 
+  sessionStorage.getItem("studentAction") || null
+);
   const [teacherAction, setTeacherAction] = useState(null);
 
-  const [studentLoggedIn, setStudentLoggedIn] = useState(false);
+  const [studentLoggedIn, setStudentLoggedIn] = useState(() =>
+    sessionStorage.getItem("studentLoggedIn") === "true"
+  );
+
   const [teacherLoggedIn, setTeacherLoggedIn] = useState(false);
 
+  useEffect(() => {
+    sessionStorage.setItem("studentLoggedIn", studentLoggedIn);
+  }, [studentLoggedIn]);
+
+    useEffect(() => {
+    sessionStorage.setItem("studentAction", studentAction || "");
+  }, [studentAction]);
+
   function resetGame() {
+    sessionStorage.clear();
     setStarted(false);
     setSelectedWorld(null);
     setCharacter(null);
