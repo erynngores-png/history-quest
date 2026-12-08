@@ -32,11 +32,6 @@ function WorldSelection({ onSelectWorld, onBack }) {
                     <span className="logo-star">✦</span>
                     <span>HISTORY QUEST</span>
                 </div>
-
-                <div className="student-profile">
-                    <span className="profile-avatar">🧑🏻</span>
-                    <span>My Character</span>
-                </div>
             </header>
 
             <section className="world-intro">
